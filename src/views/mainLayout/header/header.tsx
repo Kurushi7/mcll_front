@@ -47,7 +47,9 @@ export const Header = () => {
   const handleProfileMenuOpen = (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   ): void => {
-    setMenuAnchor(event.currentTarget);
+    if (notifBadge > 0) {
+      setMenuAnchor(event.currentTarget);
+    }
   };
 
   const handleProfileMenuClose = () => {
@@ -225,7 +227,6 @@ export const Header = () => {
             />
           </MenuItem>
         ))}
-      ;
     </Menu>
   );
 
@@ -235,12 +236,6 @@ export const Header = () => {
         {
           field: "is_read",
           value: "false",
-          operator: ListConstants.EQUALS,
-          logicOperator: "and",
-        },
-        {
-          field: "user_id",
-          value: user_id,
           operator: ListConstants.EQUALS,
           logicOperator: "and",
         },
@@ -291,7 +286,22 @@ export const Header = () => {
               aria-controls={notifMenuId}
               onClick={(event) => handleNotifMenuOpen(event)}
             >
-              <Badge badgeContent={notifBadge} color="default">
+              <Badge
+                badgeContent={notifBadge}
+                sx={{
+                  "& .MuiBadge-badge": {
+                    backgroundColor: "#2563eb",
+                    color: "#ffffff",
+                    fontSize: "0.65rem",
+                    fontWeight: 700,
+                    letterSpacing: "-0.02em",
+                    height: 18,
+                    minWidth: 18,
+                    padding: "0 4px",
+                    boxShadow: "0 0 0 2px #ffffff",
+                  },
+                }}
+              >
                 <FontAwesomeIcon icon={faBell} />
               </Badge>
             </IconButton>
