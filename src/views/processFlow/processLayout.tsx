@@ -357,14 +357,7 @@ const ProcessLayout: React.FC<any> = () => {
     const standardizedParams: ListFilter = {
       offset: pageIndex,
       limit: pageSize,
-      filter: [
-        {
-          value: "admin",
-          field: "type",
-          operator: "not_equals",
-          logicOperator: "or",
-        },
-      ],
+      filter: [],
       sort: [],
     };
 
