@@ -1,36 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
-import { Notification, UpdateNotification } from "../../types/notification.ts";
+import { Notification } from "../../types/notification.ts";
 import { fetchEventSource } from "@microsoft/fetch-event-source";
+import { useDispatch } from "react-redux";
+import { addNotification, markNotificationRead } from "../notificationSlice.ts";
 
 const API_URL = import.meta.env.VITE_REACT_APP_GOLANG_URL;
 
-export function useNotifications(token) {
+export function useNotifications(token: string) {
   const [notifications, setNotifications] = useState<Notification[]>();
   const [unreadCount, setUnreadCount] = useState<number>(0);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (!token) return;
     const controller = new AbortController();
-
-    fetch(`API_URL/notifications`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      signal: controller.signal,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((resData) => {
-        const list: Notification[] = Array.isArray(resData.data)
-          ? resData.data
-          : resData?.data || [];
-        setNotifications(list);
-        setUnreadCount(list.filter((n) => !n.is_read).length);
-      })
-      .catch((err) => {
-        if (err.name === "AbortError") {
-          console.error("Failed to load notifications:", err);
-        }
-      });
 
     fetchEventSource(`${API_URL}/notifications/stream`, {
       method: "GET",
@@ -51,13 +34,8 @@ export function useNotifications(token) {
         if (!event.data) return;
 
         const incoming = JSON.parse(event.data);
-
-        setNotifications((prev) => {
-          if (!prev) return [];
-          if (prev.some((n) => n.notification_id === incoming.id)) return prev;
-          return [incoming, ...prev];
-        });
-        setUnreadCount((prev) => prev + 1);
+        console.log("SSE incoming:", incoming);
+        dispatch(addNotification(incoming));
       },
 
       onerror(err) {
@@ -81,13 +59,12 @@ export function useNotifications(token) {
       setUnreadCount((prev) => Math.max(0, prev - 1));
 
       try {
-        const res = await fetch(`${API_URL}/notifications/${id}/read`, {
+        await fetch(`${API_URL}/notifications/${id}/update`, {
           method: "PATCH",
           headers: {
             Authorization: `Bearer ${token}`,
           },
         });
-        if (!res.ok) throw new Error("Failed to update status");
       } catch (err) {
         console.error("Failed to mark notification as read:", err);
       }

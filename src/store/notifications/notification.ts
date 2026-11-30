@@ -6,7 +6,7 @@ export const saveNotifications = createAsyncThunk(
   "notifications/save",
   async (data: Notification[], thunkAPI) => {
     try {
-      const url = `${import.meta.env.VITE_REACT_APP_GOLANG_URL}/insert-notification`;
+      const url = `${import.meta.env.VITE_REACT_APP_GOLANG_URL}/notifications/insert`;
       const token = localStorage.getItem("jwtToken");
 
       await axios.post(url, data, {

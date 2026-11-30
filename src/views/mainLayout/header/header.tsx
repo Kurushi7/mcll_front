@@ -11,7 +11,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBell, faUser } from "@fortawesome/free-solid-svg-icons";
 import { getNotificationList } from "../../../composables/notifications/notifications.tsx";
@@ -28,10 +28,21 @@ import {
 } from "../../../store/notifications/notification.ts";
 import { RootState, useAppDispatch } from "../../../store/store.ts";
 import { useSelector } from "react-redux";
+import {
+  markNotificationRead,
+  setNotifications,
+} from "../../../store/notificationSlice.ts";
+import { useNotifications } from "../../../store/notifications/useNotifications.ts";
 
 export const Header = () => {
   const theme = useTheme();
-  const [notifBadge, setNotifBadge] = useState(0);
+  const notifications = useSelector(
+    (state: RootState) => state.notification.items,
+  );
+  const notifBadge = useSelector(
+    (state: RootState) => state.notification.total,
+  );
+  const token = localStorage.getItem("jwtToken");
   const [menuAnchor, setMenuAnchor] = React.useState<null | HTMLElement>(null);
   const [notifAnchor, setNotifAnchor] = React.useState<null | HTMLElement>(
     null,
@@ -40,9 +51,11 @@ export const Header = () => {
   const isNotifMenuOpen = Boolean(notifAnchor);
   const menuId = "primary-account-menu";
   const notifMenuId = "primary-account-notif-menu";
-  const [notifications, setNotifications] = React.useState<Notification[]>([]);
   const dispatch = useAppDispatch();
-  const user_id = useSelector((state: RootState) => state.user.user_id);
+
+  if (token) {
+    useNotifications(token);
+  }
 
   const handleProfileMenuOpen = (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -76,15 +89,7 @@ export const Header = () => {
   const markAsRead = async (notification_id: number | undefined) => {
     if (!notification_id) return false;
 
-    setNotifications(
-      notifications.map((notification) => {
-        if (notification.notification_id === notification_id) {
-          return { ...notification, is_read: true };
-        }
-
-        return notification;
-      }),
-    );
+    dispatch(markNotificationRead(notification_id));
 
     const notif: UpdateNotification = {
       is_read: true,
@@ -253,11 +258,10 @@ export const Header = () => {
       if (!response || !response.data) return;
 
       const notifications: Notification[] = response?.data?.data;
-
-      setNotifications(notifications);
-      setNotifBadge(response.data.total);
+      const total = response?.data?.total;
+      dispatch(setNotifications({ items: notifications, total }));
     })();
-  }, []);
+  }, [dispatch, token]);
 
   return (
     <Box

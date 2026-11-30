@@ -798,7 +798,6 @@ export default function DynamicFormOverlay({
                 payload.release_order
                   ? "completed"
                   : "pending";
-              console.log("pornec", payload.booking_ref);
             }
 
             if (columnId === "document_entries") {

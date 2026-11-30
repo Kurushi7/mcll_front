@@ -15,7 +15,7 @@ export const getNotification = async (notification_id: number) => {
 };
 
 export const getNotificationList = async (filter: ListFilter) => {
-  const url = `${import.meta.env.VITE_REACT_APP_GOLANG_URL}/notification-list`;
+  const url = `${import.meta.env.VITE_REACT_APP_GOLANG_URL}/notifications/list`;
   const token = localStorage.getItem("jwtToken");
 
   return await axios.post(url, filter, {
