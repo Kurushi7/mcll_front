@@ -245,7 +245,7 @@ export interface FreightQuoteStagingFormModel {
 export interface ShipmentProcessModel {
   shipment_process_id?: number;
   shipment_id?: number;
-  booking_ref?: string;
+  master_bl_ref?: string;
   client_identification?: string;
   booking_instructions?: string;
   document_entries?: string;

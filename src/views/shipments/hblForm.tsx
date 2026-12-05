@@ -265,7 +265,7 @@ const HblForm: React.FC<hblProps> = ({
     const hblFormResult: HblFormModel = result.data.ShipmentHbl;
 
     setShipmentHbl({
-      shipment_hbl_id: intHblId ?? 0,
+      shipment_hbl_id: intHblId || parseInt(shipmentHblId, 10) || 0  ,
       delivery_agent: hblFormResult.delivery_agent,
       movement_type: hblFormResult.movement_type ?? movementsOptions[0].id,
       shipper: hblFormResult.shipper,

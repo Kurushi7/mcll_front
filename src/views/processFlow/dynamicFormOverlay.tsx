@@ -353,15 +353,15 @@ export default function DynamicFormOverlay({
                 size="small"
                 fullWidth={true}
               >
-                <FormLabel htmlFor="booking_ref">Booking reference</FormLabel>
+                <FormLabel htmlFor="master_bl_ref">Booking reference</FormLabel>
                 <Autocomplete
-                  id="booking_ref"
+                  id="master_bl_ref"
                   size="small"
                   renderInput={(params) => (
                     <TextField
                       {...params}
                       variant="standard"
-                      name="booking_ref"
+                      name="master_bl_ref"
                       placeholder="Enter the booking ref"
                     />
                   )}
@@ -784,7 +784,7 @@ export default function DynamicFormOverlay({
                 "booking_confirmation",
               );
               payload.release_order = formData.has("release_order");
-              payload.booking_ref = formData.get("booking_ref");
+              payload.master_bl_ref = formData.get("master_bl_ref");
 
               payload.de_user_id = Number(payload.de_user_id);
               payload.t_user_id = Number(payload.t_user_id);
@@ -798,7 +798,6 @@ export default function DynamicFormOverlay({
                 payload.release_order
                   ? "completed"
                   : "pending";
-              console.log("pornec", payload.booking_ref);
             }
 
             if (columnId === "document_entries") {

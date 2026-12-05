@@ -29,7 +29,7 @@ import { useAppDispatch } from "../../store/store.ts";
 interface ProcessRow {
   shipment_process_id: number;
   client_identification: StepStatus;
-  booking_ref: string;
+  master_bl_ref: string;
   booking_instructions: StepStatus;
   document_entries: StepStatus;
   tracking: StepStatus;
