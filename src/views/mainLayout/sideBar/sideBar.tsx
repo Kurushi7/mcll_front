@@ -31,6 +31,7 @@ export const SideBar = () => {
             color: theme.palette.text.primary,
             [theme.breakpoints.up("md")]: {
               top: "88px",
+              height: "calc(100% - 88px)",
             },
             borderRight: "none",
           },

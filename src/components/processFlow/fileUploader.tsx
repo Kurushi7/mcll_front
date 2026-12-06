@@ -48,6 +48,9 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [previewOpen, setPreviewOpen] = React.useState(false);
   const [previewFile, setPreviewFile] = React.useState<File | null>(null);
+  const hasValidFiles = selectedFiles.some(
+    (item) => item !== null && !item.error,
+  );
 
   const handleUploadFile = async (
     files: { file: File | null; error: string }[],
@@ -413,7 +416,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
 
       <button
         onClick={handleUpload}
-        disabled={!selectedFiles || mutation.isPending}
+        disabled={!hasValidFiles || mutation.isPending}
         style={{
           width: "100%",
           padding: "12px",

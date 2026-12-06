@@ -70,6 +70,10 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
       id: "unloading",
       label: "unloading",
     },
+    {
+      id: "both",
+      label: "both",
+    },
   ];
 
   const fetchPort = async () => {

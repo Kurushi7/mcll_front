@@ -34,7 +34,7 @@ export interface PortModel {
   port_id?: number;
   name: string;
   code: string;
-  type: "loading" | "unloading";
+  type: "loading" | "unloading" | "both";
   default: boolean;
 }
 

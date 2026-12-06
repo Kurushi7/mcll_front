@@ -68,7 +68,7 @@ const ContainerLine: React.FC<ContainerLineProps> = ({
       weight: 0,
       measurement: 0,
       size: "",
-      description: "",
+      description: "STC:",
       marks_numbers: "",
     },
   );
@@ -388,7 +388,6 @@ const ContainerLine: React.FC<ContainerLineProps> = ({
                     size="small"
                     fullWidth
                     required
-                    placeholder="half container filled"
                     color={errors.description ? "error" : "primary"}
                     error={!!errors.description}
                     helperText={errors.description || ""}

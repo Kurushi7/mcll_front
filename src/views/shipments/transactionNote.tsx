@@ -120,7 +120,10 @@ const TransactionNote: React.FC<Props> = ({
     newTransactionNotes.shipment_hbl_id = shipmentHblId ?? 0;
     newTransactionNotes.file_urls = fileUrls;
 
-    if (newTransactionNotes.transaction_id) {
+    if (
+      newTransactionNotes.transaction_id &&
+      newTransactionNotes.transaction_id > 0
+    ) {
       result = await updateTransactionNote(newTransactionNotes);
     } else {
       newTransactionNotes.date_created = new Date().toISOString();

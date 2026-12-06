@@ -265,7 +265,7 @@ const HblForm: React.FC<hblProps> = ({
     const hblFormResult: HblFormModel = result.data.ShipmentHbl;
 
     setShipmentHbl({
-      shipment_hbl_id: intHblId || parseInt(shipmentHblId, 10) || 0  ,
+      shipment_hbl_id: intHblId || parseInt(shipmentHblId, 10) || 0,
       delivery_agent: hblFormResult.delivery_agent,
       movement_type: hblFormResult.movement_type ?? movementsOptions[0].id,
       shipper: hblFormResult.shipper,
@@ -282,6 +282,10 @@ const HblForm: React.FC<hblProps> = ({
       notify_party2: hblFormResult.notify_party2,
       file_urls: hblFormResult.file_urls,
     });
+
+    if (hblFormResult.file_urls) {
+      setUrlList(JSON.parse(hblFormResult.file_urls));
+    }
 
     if (!cloneRecord) {
       setShipmentHbl((prevShipmentHbl) => ({
@@ -319,7 +323,7 @@ const HblForm: React.FC<hblProps> = ({
       notify_party_id1: shipmentHbl.notify_party1?.person_id ?? 0,
       notify_party_id2: shipmentHbl.notify_party2?.person_id ?? 0,
       deleted: false,
-      file_urls: shipmentHbl.file_urls ?? "",
+      file_urls: shipmentHbl.file_urls || JSON.stringify(urlList),
     };
 
     if (clone) {
@@ -328,8 +332,6 @@ const HblForm: React.FC<hblProps> = ({
     }
 
     if (shipmentHbl.shipment_hbl_id) {
-      shipmentHblRecord.shipment_hbl_id = shipmentHbl.shipment_hbl_id;
-
       const updateHblRecord: UpdateShipmentModel = {
         shipment_id: shipmentId,
         hbl_no: shipmentHbl.hbl_no ?? "",
@@ -343,8 +345,11 @@ const HblForm: React.FC<hblProps> = ({
         notify_party_id1: shipmentHbl.notify_party1?.person_id ?? 0,
         notify_party_id2: shipmentHbl.notify_party2?.person_id ?? 0,
         deleted: false,
-        file_urls: shipmentHbl.file_urls ?? "",
+        file_urls: shipmentHbl.file_urls || JSON.stringify(urlList),
       };
+
+      updateHblRecord.shipment_hbl_id = shipmentHbl.shipment_hbl_id;
+
       result = await updateShipmentHbl(updateHblRecord);
     } else {
       if ("shipment_hbl_id" in shipmentHbl) {
