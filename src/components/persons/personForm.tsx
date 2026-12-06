@@ -6,7 +6,7 @@ import {
   CardContent,
   CardHeader,
   FormLabel,
-  Grid2,
+  Grid,
   TextField,
   Typography,
 } from "@mui/material";
@@ -266,8 +266,8 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
           <CardContent sx={{ paddingTop: "16px", paddingLeft: "16px" }}>
             {/*Persons form*/}
 
-            <Grid2 container spacing={1} size={10}>
-              <Grid2 size={6}>
+            <Grid container spacing={1} size={10}>
+              <Grid size={6}>
                 <FormLabel htmlFor="first_name">First name</FormLabel>
                 <TextField
                   id="first_name"
@@ -281,15 +281,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.first_name || ""}
                   value={newPerson.first_name}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 120,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="Last name">Last name</FormLabel>
                 <TextField
                   id="last_name"
@@ -302,15 +302,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.last_name || ""}
                   value={newPerson.last_name}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 20,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={12}>
+              <Grid size={12}>
                 <FormLabel htmlFor="addressLine1">Address line 1</FormLabel>
                 <TextField
                   id="address_line1"
@@ -328,15 +328,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   }}
                   value={newPerson.address_line1}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 100,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={12}>
+              <Grid size={12}>
                 <FormLabel htmlFor="addressLine2">Address line 2</FormLabel>
                 <TextField
                   id="address_line2"
@@ -351,15 +351,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.address_line2 || ""}
                   value={newPerson.address_line2}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 100,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="city">City</FormLabel>
                 <TextField
                   id="city"
@@ -374,15 +374,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.city || ""}
                   value={newPerson.city}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 30,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="country">Country</FormLabel>
                 <Autocomplete
                   options={countries}
@@ -399,9 +399,9 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                     />
                   )}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="phone1">Phone 1</FormLabel>
                 <TextField
                   id="phone1"
@@ -417,15 +417,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.phone1 || ""}
                   value={newPerson.phone1}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 15,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="phone2">Phone 2</FormLabel>
                 <TextField
                   id="phone2"
@@ -439,15 +439,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.phone2 || ""}
                   value={newPerson.phone2}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 15,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="watsapp_no">Watsapp no</FormLabel>
                 <TextField
                   id="watsapp_no"
@@ -461,15 +461,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.watsapp_no || ""}
                   value={newPerson.watsapp_no}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 15,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="fax">Fax</FormLabel>
                 <TextField
                   id="fax"
@@ -483,15 +483,15 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.fax || ""}
                   value={newPerson.fax}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 15,
                     },
                   }}
                 />
-              </Grid2>
+              </Grid>
 
-              <Grid2 size={6}>
+              <Grid size={6}>
                 <FormLabel htmlFor="email">Email</FormLabel>
                 <TextField
                   id="email"
@@ -506,19 +506,19 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   helperText={errors.email || ""}
                   value={newPerson.email}
                   onChange={handleChange}
-                  InputProps={{
-                    inputProps: {
+                  slotProps={{
+                    htmlInput: {
                       maxLength: 120,
                     },
                   }}
                 />
-                <Grid2 />
-              </Grid2>
+                <Grid />
+              </Grid>
 
-              {personType === "supplier" && <Grid2 size={6}></Grid2>}
+              {personType === "supplier" && <Grid size={6}></Grid>}
 
               {portOptions && portOptions.length !== 0 && (
-                <Grid2 size={12}>
+                <Grid size={12}>
                   <Autocomplete
                     multiple
                     options={portOptions}
@@ -534,10 +534,10 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                       />
                     )}
                   />
-                </Grid2>
+                </Grid>
               )}
 
-              <Grid2 size={6}></Grid2>
+              <Grid size={6}></Grid>
 
               {showActions && (
                 <CardActions
@@ -557,7 +557,7 @@ const PersonForm = forwardRef<PersonRef, PersonProps>(
                   </Button>
                 </CardActions>
               )}
-            </Grid2>
+            </Grid>
           </CardContent>
         </Card>
       </>

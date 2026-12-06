@@ -9,7 +9,7 @@ import {
   FormControl,
   FormControlLabel,
   FormLabel,
-  Grid2,
+  Grid,
   Link,
   Paper,
   Stack,
@@ -165,14 +165,12 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <Grid2
+    <Grid
       container
-      justifyContent="center"
-      alignItems="center"
       spacing={2}
-      sx={{ height: "100vh" }}
+      sx={{ height: "100vh", justifyContent: "center", alignItems: "center" }}
     >
-      <Grid2
+      <Grid
         sx={{
           xs: "100%",
           sm: "75%",
@@ -182,7 +180,7 @@ export const Login: React.FC = () => {
       >
         <ThemeProvider theme={customTheme}>
           <CssBaseline enableColorScheme />
-          <SignInContainer direction="column" justifyContent="space-between">
+          <SignInContainer direction="column" sx= {{justifyContent: "space-between" }}>
             <Card elevation={3}>
               <McllIcon />
               <Typography
@@ -315,8 +313,8 @@ export const Login: React.FC = () => {
             </Card>
           </SignInContainer>
         </ThemeProvider>
-      </Grid2>
-    </Grid2>
+      </Grid>
+    </Grid>
   );
 };
 

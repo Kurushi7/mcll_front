@@ -1,6 +1,6 @@
 import React from "react";
 import "./App.css";
-import { BrowserRouter, Navigate, Route, Routes, To } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Login from "./views/login";
 import { MainLayout } from "./views/mainLayout/mainLayout";
 import { AuthProvider, useAuth } from "./composables/auth/AuthContext";
@@ -78,12 +78,12 @@ const App: React.FC = () => {
               path="freight-quote-staging"
               element={<FreightQuoteStagingList />}
             />
-          </Route>
 
-          <Route
-            path="process_flow"
-            element={<ProcessLayout />}
-            />
+              <Route
+                  path="process-flow"
+                  element={<ProcessLayout />}
+              />
+          </Route>
 
           {/* Login route, redirect to home if authenticated */}
           <Route path="/login" element={<LoginRedirect />} />

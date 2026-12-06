@@ -13,7 +13,7 @@ import {
   DialogTitle,
   FormControlLabel,
   FormLabel,
-  Grid2,
+  Grid,
   MenuItem,
   Select,
   SelectChangeEvent,
@@ -31,7 +31,6 @@ import {
 import { AxiosError, AxiosResponse } from "axios";
 import { validateForm } from "../../composables/product/FormValidation";
 import { z } from "zod";
-import { Check } from "@mui/icons-material";
 
 interface PortProps {
   open: boolean;
@@ -158,10 +157,12 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
         onClose={() => onClose()}
         maxWidth="md"
         hideBackdrop={true}
-        PaperProps={{
-          style: {
-            width: "100%",
-            maxHeight: "90vh",
+        slotProps={{
+          paper: {
+            sx: {
+              width: "100%",
+              maxHeight: "90vh",
+            },
           },
         }}
       >
@@ -182,8 +183,8 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
               }}
             />
             <CardContent sx={{ paddingTop: "16px" }}>
-              <Grid2 container spacing={1} offset={1} size={8}>
-                <Grid2 size={8}>
+              <Grid container spacing={1} offset={1} size={8}>
+                <Grid size={8}>
                   <FormLabel htmlFor="name">Name</FormLabel>
                   <TextField
                     id="name"
@@ -199,16 +200,16 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
                     onChange={(event) =>
                       setNewPort({ ...newPort, name: event.target.value })
                     }
-                    InputProps={{
-                      inputProps: {
+                    slotProps={{
+                      htmlInput: {
                         maxLength: 20,
                       },
                     }}
                   />
-                </Grid2>
-                <Grid2 size={4} />
+                </Grid>
+                <Grid size={4} />
 
-                <Grid2 size={8}>
+                <Grid size={8}>
                   <FormLabel htmlFor="code">Code</FormLabel>
                   <TextField
                     id="code"
@@ -224,16 +225,16 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
                     onChange={(event) =>
                       setNewPort({ ...newPort, code: event.target.value })
                     }
-                    InputProps={{
-                      inputProps: {
+                    slotProps={{
+                      htmlInput: {
                         maxLength: 10,
                       },
                     }}
                   />
-                </Grid2>
-                <Grid2 size={4} />
+                </Grid>
+                <Grid size={4} />
 
-                <Grid2 size={6}>
+                <Grid size={6}>
                   <FormLabel htmlFor="Type">Type</FormLabel>
                   <Select
                     labelId="Type"
@@ -254,9 +255,9 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
                         );
                       })}
                   </Select>
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={6}>
+                <Grid size={6}>
                   <FormControlLabel
                     label="Default"
                     control={
@@ -267,8 +268,8 @@ const Port: React.FC<PortProps> = ({ open, onClose, portId }) => {
                     }
                     labelPlacement="start"
                   />
-                </Grid2>
-              </Grid2>
+                </Grid>
+              </Grid>
             </CardContent>
           </Card>
         </DialogContent>

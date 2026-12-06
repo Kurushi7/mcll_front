@@ -1,4 +1,4 @@
-import { LinersModel, PortModel } from "./request";
+import { PortModel } from "./request";
 
 export interface PersonCountry {
   person_id: number;
@@ -23,6 +23,7 @@ export interface ShipmentFormModel {
   shipper: PersonCountry | null;
   group: string;
   remarks: string;
+  master_bl_urls: string;
 }
 
 export interface HblFormModel {
@@ -41,6 +42,7 @@ export interface HblFormModel {
   unstuffing_place: string;
   notify_party1: PersonCountry | null;
   notify_party2: PersonCountry | null;
+  file_urls?: string;
 }
 
 export interface ShipmentHblFormModel {

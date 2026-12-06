@@ -9,7 +9,7 @@ import {
   DialogContent,
   DialogTitle,
   FormLabel,
-  Grid2,
+  Grid,
   Slide,
   Snackbar,
   TextField,
@@ -156,10 +156,12 @@ const Product: React.FC<ProductProps> = ({ open, onClose, productId }) => {
         onClose={() => onClose()}
         maxWidth="md"
         hideBackdrop={true}
-        PaperProps={{
-          style: {
-            width: "100%",
-            maxHeight: "90vh",
+        slotProps={{
+          paper: {
+            sx: {
+              width: "100%",
+              maxHeight: "90vh",
+            },
           },
         }}
       >
@@ -179,8 +181,8 @@ const Product: React.FC<ProductProps> = ({ open, onClose, productId }) => {
               }
             />
             <CardContent sx={{ paddingTop: "16px", paddingLeft: "16px" }}>
-              <Grid2 container spacing={1} size={10}>
-                <Grid2 size={12}>
+              <Grid container spacing={1} size={10}>
+                <Grid size={12}>
                   <FormLabel htmlFor="name">Name</FormLabel>
                   <TextField
                     id="name"
@@ -194,15 +196,15 @@ const Product: React.FC<ProductProps> = ({ open, onClose, productId }) => {
                     helperText={errors.name || ""}
                     value={newProduct.name}
                     onChange={handleChange}
-                    InputProps={{
-                      inputProps: {
+                    slotProps={{
+                      htmlInput: {
                         maxLength: 100,
                       },
                     }}
                   />
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={12}>
+                <Grid size={12}>
                   <FormLabel htmlFor="tags">Tags</FormLabel>
                   <TextField
                     id="tags"
@@ -216,16 +218,16 @@ const Product: React.FC<ProductProps> = ({ open, onClose, productId }) => {
                     helperText={errors.tags || ""}
                     value={newProduct.tags}
                     onChange={handleChange}
-                    InputProps={{
-                      inputProps: {
+                    slotProps={{
+                      htmlInput: {
                         maxLength: 120,
                       },
                     }}
                   />
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={6}></Grid2>
-              </Grid2>
+                <Grid size={6}></Grid>
+              </Grid>
             </CardContent>
           </Card>
         </DialogContent>

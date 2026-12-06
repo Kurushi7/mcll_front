@@ -1,5 +1,3 @@
-import { PersonCountry } from "./ShipmentTypes";
-
 export interface PersonModel {
   person_id?: number;
   first_name: string;
@@ -74,6 +72,7 @@ export interface ShipmentModel {
   eta?: string;
   user_id: number;
   group: string;
+  master_bl_urls: string;
 }
 
 export interface ShipmentVesselsModel {
@@ -165,6 +164,7 @@ export interface ShipmentHblModel {
   notify_party_id2: number;
   deleted: boolean;
   deleted_at?: string;
+  file_urls: string;
 }
 
 export interface TransactionNoteModel {
@@ -177,6 +177,7 @@ export interface TransactionNoteModel {
   rate: number;
   date_created?: string;
   shipment_hbl_id: number;
+  file_urls: string;
 }
 
 export interface RateModel {
@@ -239,4 +240,51 @@ export interface FreightQuoteStagingFormModel {
   salesman_id: number;
   third_party: string;
   currency: string;
+}
+
+export interface ShipmentProcessModel {
+  shipment_process_id?: number;
+  shipment_id?: number;
+  booking_ref?: string;
+  client_identification?: string;
+  booking_instructions?: string;
+  document_entries?: string;
+  tracking?: string;
+  custom_clearance?: string;
+  delivery_haulage?: string;
+  billing_debtors?: string;
+  client_id?: number;
+  client_name?: string;
+  booking_confirmation?: boolean;
+  booking_done?: boolean;
+  release_order?: boolean;
+  haulage_date?: Date;
+  remark?: string;
+  delivery_note?: string;
+  arrival_date?: Date;
+  departure_date?: Date;
+  eta?: Date;
+  shipment_tracking_id?: number;
+  clearance_remarks?: string;
+  de_user_id?: number;
+  t_user_id?: number;
+  cc_user_id?: number;
+  dh_user_id?: number;
+  bd_user_id?: number;
+  documents?: {
+    noa?: { url: string; size: number }[];
+    tas?: { url: string; size: number }[];
+    debit_note_required?: boolean;
+    debit_note_uploaded?: boolean;
+    credit_note_required?: boolean;
+    credit_note_uploaded?: boolean;
+    cpw_invoice_required?: boolean;
+    cpw_invoice_uploaded?: boolean;
+    liner_invoice_required?: boolean;
+    liner_invoice_uploaded?: boolean;
+    master_bl_required?: boolean;
+    master_bl_uploaded?: boolean;
+    house_bl_required?: boolean;
+    house_bl_uploaded?: boolean;
+  };
 }

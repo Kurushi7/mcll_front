@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 import {
-  Box,
   Button,
   Card,
   CardContent,
-  CardHeader,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   FormLabel,
-  Grid2,
+  Grid,
   MenuItem,
   Select,
   TextField,
@@ -29,6 +27,11 @@ import { createTheme } from "@mui/material/styles";
 import getTheme from "../../theme/themeCustomizations";
 import { currencyList } from "../../composables/constants/currencies";
 import { getRateAtDate } from "../../composables/shippings/Rates";
+import FileUploader from "../../components/processFlow/fileUploader.tsx";
+import {
+  ProcessDocumentModel,
+  updateProcessDocuments,
+} from "../../composables/common/processDocument.tsx";
 
 interface Props {
   shipmentId?: number;
@@ -66,6 +69,7 @@ const TransactionNote: React.FC<Props> = ({
       currency: "USD",
       rate: 1,
       shipment_hbl_id: shipmentHblId ?? 0,
+      file_urls: "",
     });
 
   const typeOptions: { id: string; label: string }[] = [
@@ -85,6 +89,10 @@ const TransactionNote: React.FC<Props> = ({
     rate: "",
   });
 
+  const [urlList, setUrlList] = React.useState<{ url: string; size: number }[]>(
+    [],
+  );
+
   const formSchema = z.object({
     ref_no: z
       .string()
@@ -101,20 +109,26 @@ const TransactionNote: React.FC<Props> = ({
 
     const isValid = validateForm(formSchema, newTransactionNotes, setErrors);
 
-    if (!isValid) {
+    if (!isValid || !shipmentId) {
       return;
     }
 
+    const fileUrls = JSON.stringify(urlList);
     let result: AxiosResponse<any, any> | undefined = undefined;
 
     newTransactionNotes.shipment_id = shipmentId ?? 0;
     newTransactionNotes.shipment_hbl_id = shipmentHblId ?? 0;
+    newTransactionNotes.file_urls = fileUrls;
+
     if (newTransactionNotes.transaction_id) {
       result = await updateTransactionNote(newTransactionNotes);
     } else {
       newTransactionNotes.date_created = new Date().toISOString();
       result = await addTransactionNote(newTransactionNotes);
     }
+
+    //update document process flags
+    await updateProcessDocumentFlags(shipmentId, fileUrls);
 
     onClose(result);
   };
@@ -158,7 +172,40 @@ const TransactionNote: React.FC<Props> = ({
       currency: transactionRecord.currency,
       rate: transactionRecord.rate,
       shipment_hbl_id: transactionRecord.shipment_hbl_id,
+      file_urls: transactionRecord.file_urls,
     });
+  };
+
+  const updateProcessDocumentFlags = async (
+    shipment_id: number,
+    file_urls: string,
+  ) => {
+    if (!file_urls) return;
+
+    let documents: ProcessDocumentModel;
+
+    if (newTransactionNotes.type === "debit") {
+      documents = {
+        shipment_id: shipment_id,
+        debit_note_uploaded: !!file_urls,
+      };
+    } else {
+      documents = {
+        shipment_id: shipment_id,
+        credit_note_uploaded: !!file_urls,
+      };
+    }
+
+    const response = await updateProcessDocuments(documents);
+
+    if (response.status && response.status !== 200) {
+      setSnackMessage({
+        message: "Problem updating process document status",
+        severity: "error",
+      });
+      setOpenSnackBar(true);
+      return;
+    }
   };
 
   const getExchangeRate = async (currency: string) => {
@@ -202,8 +249,8 @@ const TransactionNote: React.FC<Props> = ({
         maxWidth="md"
         hideBackdrop={true}
         fullWidth={true}
-        PaperProps={{
-          style: {
+        sx={{
+          "& .MuiDialog-paper": {
             width: "fit-content",
             maxWidth: "100vw",
             maxHeight: "100vh",
@@ -220,8 +267,8 @@ const TransactionNote: React.FC<Props> = ({
             }}
           >
             <CardContent>
-              <Grid2 container size={12} spacing={1}>
-                <Grid2 size={6}>
+              <Grid container size={12} spacing={1}>
+                <Grid size={4}>
                   <FormLabel htmlFor="ref_no">Debit/Credit note ref</FormLabel>
                   <TextField
                     id="ref_no"
@@ -235,15 +282,15 @@ const TransactionNote: React.FC<Props> = ({
                     helperText={errors.ref_no || ""}
                     value={newTransactionNotes.ref_no}
                     onChange={(event) => handleChange(event, "string")}
-                    InputProps={{
-                      inputProps: {
+                    slotProps={{
+                      htmlInput: {
                         maxLength: 20,
                       },
                     }}
                   />
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={6}>
+                <Grid size={4}>
                   <FormLabel htmlFor="amount">Debit/Credit amount</FormLabel>
                   <TextField
                     id="amount"
@@ -258,9 +305,9 @@ const TransactionNote: React.FC<Props> = ({
                     value={newTransactionNotes.amount || ""}
                     onChange={(event) => handleChange(event, "float")}
                   />
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={6}>
+                <Grid size={4}>
                   <FormLabel id="type">Type</FormLabel>
                   <Select
                     id="type"
@@ -282,9 +329,9 @@ const TransactionNote: React.FC<Props> = ({
                         );
                       })}
                   </Select>
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={3}>
+                <Grid size={4}>
                   <FormLabel id="currency">Currency</FormLabel>
                   <Select
                     id="currency"
@@ -307,9 +354,9 @@ const TransactionNote: React.FC<Props> = ({
                         );
                       })}
                   </Select>
-                </Grid2>
+                </Grid>
 
-                <Grid2 size={3}>
+                <Grid size={4}>
                   <FormLabel htmlFor="rate"> Exchange Rate</FormLabel>
                   <TextField
                     id="rate"
@@ -324,8 +371,18 @@ const TransactionNote: React.FC<Props> = ({
                     value={newTransactionNotes.rate || ""}
                     onChange={(event) => handleChange(event, "float")}
                   />
-                </Grid2>
-              </Grid2>
+                </Grid>
+
+                <Grid size={4}></Grid>
+
+                <Grid size={12}>
+                  <FileUploader
+                    fileValue={newTransactionNotes.file_urls}
+                    setUrlList={setUrlList}
+                    urlList={urlList}
+                  />
+                </Grid>
+              </Grid>
             </CardContent>
           </Card>
         </DialogContent>
