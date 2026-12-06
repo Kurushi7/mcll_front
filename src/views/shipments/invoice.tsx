@@ -79,7 +79,7 @@ const Invoice: React.FC<Props> = ({
     invoice_id: 0,
     vat: 0,
     shipment_id: 0,
-    invoice_ref: "",
+    invoice_ref: "STC:",
     currency: "",
     invoice_date: new Date().toISOString().split("T")[0],
     due_date: new Date().toISOString().split("T")[0],
@@ -92,7 +92,13 @@ const Invoice: React.FC<Props> = ({
   });
 
   const formSchema = z.object({
-    invoice_ref: z.string().min(3, "Invoice ref is required"),
+    invoice_ref: z
+      .string()
+      .trim()
+      .min(1, "Invoice ref is required")
+      .refine((val) => !/^STC:$/i.test(val), {
+        message: "Invoice ref is required",
+      }),
     currency: z.string().min(2, "The currency is required"),
     invoice_date: z
       .string()
@@ -364,7 +370,6 @@ const Invoice: React.FC<Props> = ({
                     size="small"
                     fullWidth
                     required
-                    placeholder="Pr23"
                     color={errors.invoice_ref ? "error" : "primary"}
                     error={!!errors.invoice_ref}
                     helperText={errors.invoice_ref || ""}

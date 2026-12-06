@@ -112,6 +112,7 @@ const ShipmentInfo = () => {
   const dispatch = useAppDispatch();
   const [reloadContainerLines, setReloadContainerLines] =
     useState<boolean>(false);
+  const [isSaving, setIsSaving] = React.useState(false);
 
   const [errors, _setErrors] = useState<Record<string, any>>({
     hbl_no: 0,
@@ -362,6 +363,7 @@ const ShipmentInfo = () => {
 
     let result: AxiosResponse<any, any>;
 
+    setIsSaving(true);
     if (shipmentId) {
       shipmentModel.shipment_id = shipmentId;
       result = await updateShipment(shipmentModel);
@@ -372,6 +374,7 @@ const ShipmentInfo = () => {
           severity: "error",
         });
         setOpenSnackBar(true);
+        setIsSaving(false);
         return;
       }
     } else {
@@ -384,17 +387,16 @@ const ShipmentInfo = () => {
           severity: "error",
         });
         setOpenSnackBar(true);
+        setIsSaving(false);
         return;
       }
-
-      //update document process flags
-      const id = shipmentId ?? shipmentModel.shipment_id!;
-      await updateProcessDocumentFlags(id, fileUrls);
-
       shipmentModel.shipment_id = result.data.data;
       setShipmentId(result.data.data);
     }
 
+    //update document process flags
+    const id = shipmentId ?? shipmentModel.shipment_id!;
+    updateProcessDocumentFlags(id, fileUrls).finally(() => setIsSaving(false));
     setShowContinue(true);
   };
 
@@ -421,7 +423,7 @@ const ShipmentInfo = () => {
 
     const response = await updateProcessDocuments(documents);
 
-    if (response.status && response.status !== 200) {
+    if (response.status && response.status !== 200 && response.status !== 204) {
       setSnackMessage({
         message: "Problem updating process document status",
         severity: "error",
@@ -458,6 +460,8 @@ const ShipmentInfo = () => {
       remarks: shipment.remarks ?? "",
       master_bl_urls: shipment.master_bl_urls ?? "",
     });
+
+    setUrlList(JSON.parse(shipment.master_bl_urls));
   };
 
   useEffect(() => {
@@ -828,8 +832,8 @@ const ShipmentInfo = () => {
               </Button>
             )}
 
-            <Button type="submit" onClick={executeSaveMbl}>
-              Save
+            <Button type="submit" disabled={isSaving} onClick={executeSaveMbl}>
+              {isSaving ? "Saving..." : "Save"}
             </Button>
           </Grid>
         </CardActions>
