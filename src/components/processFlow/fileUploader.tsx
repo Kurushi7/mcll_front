@@ -238,25 +238,27 @@ const FileUploader: React.FC<FileUploaderProps> = ({
           size: number;
         }[] = [];
 
-        loadedFiles = await Promise.all(
-          files.map(async (file) => {
-            if (!file || !isValidUrl(file.url))
+        if (files && files.length > 0) {
+          loadedFiles = await Promise.all(
+            files.map(async (file) => {
+              if (!file || !isValidUrl(file.url))
+                return {
+                  file: null,
+                  error: "Invalid url in storage",
+                  url: "",
+                  size: 0,
+                };
+
               return {
                 file: null,
-                error: "Invalid url in storage",
-                url: "",
-                size: 0,
+                error: "",
+                url: file.url,
+                size: file.size,
               };
-
-            return {
-              file: null,
-              error: "",
-              url: file.url,
-              size: file.size,
-            };
-          }),
-        );
-        setSelectedFiles(loadedFiles);
+            }),
+          );
+          setSelectedFiles(loadedFiles);
+        }
       };
 
       await loadFiles();

@@ -7,16 +7,13 @@ import {
 } from "@mui/material";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link as RouterLink } from "react-router-dom";
 
 const RecursiveMenu = ({ items }: { items: any[] }) => {
   const [open, setOpen] = React.useState<{ [key: string]: boolean }>({});
 
-  const navigate = useNavigate();
-
-  const handleClick = (code: string, navigateTo: string) => {
+  const handleClick = (code: string) => {
     setOpen((prevOpen) => ({ ...prevOpen, [code]: !prevOpen[code] }));
-    navigate(navigateTo);
   };
 
   return (
@@ -27,8 +24,12 @@ const RecursiveMenu = ({ items }: { items: any[] }) => {
       {items.map((item: any) => (
         <div key={item.code}>
           <ListItemButton
-            onClick={() => handleClick(item.code, item.to ?? null)}
+            component={item.to ? RouterLink : "div"}
+            to={item.to || undefined}
+            onClick={() => handleClick(item.code)}
             sx={{
+              textDecoration: "none",
+              color: "inherit",
               "&:hover": {
                 backgroundColor: "#f3cef5",
               },
@@ -133,7 +134,7 @@ const menuItems = [
     code: "process_flow",
     label: "Shipping flow",
     to: "/process-flow",
-  }
+  },
 ];
 
 const SidebarMenuList = () => {
