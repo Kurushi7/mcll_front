@@ -382,7 +382,6 @@ const TransactionNote: React.FC<Props> = ({
                   <FileUploader
                     fileValue={newTransactionNotes.file_urls}
                     setUrlList={setUrlList}
-                    urlList={urlList}
                   />
                 </Grid>
               </Grid>

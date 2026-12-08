@@ -49,6 +49,7 @@ interface ColumnOverlayProps {
   ) => void;
   userList: User[];
   setProcessData: (data: any) => void;
+  setBiOverrides: React.Dispatch<React.SetStateAction<Record<number, number>>>;
 }
 
 const blankItem: HblFormModel = {
@@ -76,7 +77,10 @@ export default function DynamicFormOverlay({
   onSave,
   userList,
   setProcessData,
+  setBiOverrides,
 }: ColumnOverlayProps) {
+  if (!activeForm) return null;
+
   const dispatch = useAppDispatch();
   const [timeoutId, setTimeoutId] = useState<ReturnType<
     typeof setTimeout
@@ -95,6 +99,19 @@ export default function DynamicFormOverlay({
   const [masterBlRefList, setMasterBlRefList] = React.useState<
     { shipment_id: number; master_bl_ref: string }[]
   >([]);
+  const groupBIRef = useRef<HTMLDivElement>(null);
+
+  const updateBICompletion = () => {
+    if (!groupBIRef.current) return;
+    const count = groupBIRef.current.querySelectorAll(
+      'input[type="checkbox"]:checked',
+    ).length;
+
+    setBiOverrides((prev) => ({
+      ...prev,
+      [initialData.shipment_process_id]: count,
+    }));
+  };
 
   const [selectedMasterBlRef, setSelectedMasterBlRef] = useState<{
     shipment_id: number;
@@ -317,7 +334,11 @@ export default function DynamicFormOverlay({
         return (
           <>
             <label style={labelStyle}>Booking Verifications</label>
-            <div style={checkboxGroupStyle}>
+            <div
+              ref={groupBIRef}
+              style={checkboxGroupStyle}
+              onChange={updateBICompletion}
+            >
               <label style={checkboxLabelStyle}>
                 <input
                   type="checkbox"
@@ -663,7 +684,6 @@ export default function DynamicFormOverlay({
             <FileUploader
               fileValue={initialData.documents ? initialData.documents.tas : ""}
               setUrlList={setTasUrlList}
-              urlList={tasUrlList}
             />
           </>
         );
@@ -691,7 +711,6 @@ export default function DynamicFormOverlay({
             <FileUploader
               fileValue={initialData.documents ? initialData.documents.noa : ""}
               setUrlList={setNoaUrlList}
-              urlList={noaUrlList}
             />
           </>
         );

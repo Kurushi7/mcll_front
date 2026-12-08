@@ -637,7 +637,6 @@ const HblForm: React.FC<hblProps> = ({
               <FileUploader
                 fileValue={shipmentHbl.file_urls ?? ""}
                 setUrlList={setUrlList}
-                urlList={urlList}
               />
             </Grid>
           </Grid>

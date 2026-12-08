@@ -6,9 +6,9 @@ interface PipelineCellProps {
   status: StepStatus;
   rowId: number;
   field: string;
-  // Receives the entire database row containing all saved checkboxes, customer details, and dates
   rowData: Record<string, any>;
   onSegmentClick: (id: number, field: string) => void | Promise<void>;
+  liveBiOverrides: Record<number, number>;
 }
 
 export const PipelineCell: React.FC<PipelineCellProps> = ({
@@ -17,8 +17,61 @@ export const PipelineCell: React.FC<PipelineCellProps> = ({
   field,
   rowData,
   onSegmentClick,
+  liveBiOverrides,
 }) => {
+  let biCount = 0;
+
   const getStyleConfig = () => {
+    if (field === "booking_instructions") {
+      const progressPercentage = (biCount / 3) * 100;
+
+      if (progressPercentage === 0) {
+        return {
+          gradient: "linear-gradient(to bottom, #3b82f6 0%, #1d4ed8 100%)",
+          glow: "0 1px 3px rgba(29, 78, 216, 0.3)",
+        };
+      }
+
+      if (progressPercentage === 100) {
+        return {
+          gradient: "linear-gradient(to bottom, #ff7e15 0%, #e65c00 100%)", // Orange when completely done
+          glow: "0 1px 3px rgba(230, 92, 0, 0.4)",
+        };
+      }
+
+      return {
+        gradient: `linear-gradient(to right, 
+      #ff7e15 0%, #e65c00 ${progressPercentage}%, 
+      #3b82f6 ${progressPercentage}%, #1d4ed8 100%
+    )`,
+        glow: "0 1px 3px rgba(29, 78, 216, 0.3)",
+      };
+    }
+
+    if (field === "document_entries") {
+      const progressPercentage = (docsCount / 6) * 100;
+
+      if (progressPercentage === 0) {
+        return {
+          gradient: "linear-gradient(to bottom, #3b82f6 0%, #1d4ed8 100%)",
+          glow: "0 1px 3px rgba(29, 78, 216, 0.3)",
+        };
+      }
+      if (progressPercentage === 100) {
+        return {
+          gradient: "linear-gradient(to bottom, #ff7e15 0%, #e65c00 100%)",
+          glow: "0 1px 3px rgba(230, 92, 0, 0.4)",
+        };
+      }
+      return {
+        gradient: `linear-gradient(to right, 
+      #ff7e15 0%, #e65c00 ${progressPercentage}%, 
+      #3b82f6 ${progressPercentage}%, #1d4ed8 100%
+    )`,
+        glow: "0 1px 3px rgba(230, 92, 0, 0.4)",
+      };
+    }
+
     switch (status) {
       case "completed":
         return {
@@ -42,6 +95,66 @@ export const PipelineCell: React.FC<PipelineCellProps> = ({
         };
     }
   };
+
+  const isTruthyValue = (val: unknown) =>
+    val !== null &&
+    val !== undefined &&
+    val !== false &&
+    val !== "null" &&
+    val !== "";
+
+  const processId = rowData.shipment_process_id as number;
+
+  if (Number.isInteger(processId)) {
+    const rowOverride = liveBiOverrides[processId];
+    biCount =
+      typeof rowOverride === "number"
+        ? rowOverride
+        : [
+            rowData.booking_done,
+            rowData.booking_confirmation,
+            rowData.release_order,
+          ].filter(Boolean).length;
+  }
+
+  const documentList = [
+    {
+      name: "debit_note_required",
+      label: "Debit note",
+      check_field: "debit_note_uploaded",
+    },
+    {
+      name: "credit_note_required",
+      label: "Credit note",
+      check_field: "credit_note_uploaded",
+    },
+    {
+      name: "master_bl_required",
+      label: "Master bl",
+      check_field: "master_bl_uploaded",
+    },
+    {
+      name: "house_bl_required",
+      label: "House bl",
+      check_field: "house_bl_uploaded",
+    },
+    {
+      name: "liner_invoice_required",
+      label: "Liner invoice",
+      check_field: "liner_invoice_uploaded",
+    },
+    {
+      name: "cpw_invoice_required",
+      label: "CPW invoice",
+      check_field: "cpw_invoice_uploaded",
+    },
+  ];
+
+  const docsCount = documentList.filter(
+    ({ name, check_field }) =>
+      isTruthyValue(rowData.documents?.[name]) &&
+      isTruthyValue(rowData.documents?.[check_field]),
+  ).length;
 
   const formatDateString = (rawDateStr: string | undefined | null): string => {
     if (!rawDateStr) return "";

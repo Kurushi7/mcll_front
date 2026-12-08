@@ -812,7 +812,6 @@ const ShipmentInfo = () => {
                 <FileUploader
                   fileValue={newShipment.master_bl_urls}
                   setUrlList={setUrlList}
-                  urlList={urlList}
                 />
               </Grid>
             </Grid>

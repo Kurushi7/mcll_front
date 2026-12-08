@@ -525,7 +525,6 @@ const Invoice: React.FC<Props> = ({
                   <FileUploader
                     fileValue={newInvoice.file_urls}
                     setUrlList={setUrlList}
-                    urlList={urlList}
                   />
                 </Grid>
               </Grid>

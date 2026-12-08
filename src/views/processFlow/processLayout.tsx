@@ -76,6 +76,9 @@ const ProcessLayout: React.FC<any> = () => {
   const [debouncedSearch, setDebouncedSearch] = useState<string>("");
   const [userList, setUserList] = useState([]);
   const dispatch = useAppDispatch();
+  const [liveBiOverrides, setLiveBiOverrides] = useState<
+    Record<number, number>
+  >({});
 
   const [processData, setProcessData] = useState<{
     rowId: number;
@@ -195,6 +198,7 @@ const ProcessLayout: React.FC<any> = () => {
                     initialData: row.original,
                   });
                 }}
+                liveBiOverrides={liveBiOverrides}
               />
             );
           },
@@ -243,7 +247,7 @@ const ProcessLayout: React.FC<any> = () => {
         if (userId === undefined) return;
         const notif: Notification = {
           user_id: userId,
-          message: `Your have been assigned shipment process for ref ${formPayload.booking_ref}`,
+          message: `Your have been assigned shipment process for ref ${formPayload.master_bl_ref}`,
           type: "process",
           is_read: false,
           read_at: new Date().toISOString(),
@@ -454,7 +458,6 @@ const ProcessLayout: React.FC<any> = () => {
           </Button>
         </div>
       </div>
-
       {/* Main Grid Surface Wrapper */}
       <div
         style={{
@@ -570,7 +573,6 @@ const ProcessLayout: React.FC<any> = () => {
           </tbody>
         </table>
       </div>
-
       {processData && (
         <DynamicFormOverlay
           activeForm={processData}
@@ -578,6 +580,7 @@ const ProcessLayout: React.FC<any> = () => {
           onSave={handleSaveFormFields}
           userList={userList}
           setProcessData={setProcessData}
+          setBiOverrides={setLiveBiOverrides}
         />
       )}
 

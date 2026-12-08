@@ -25,13 +25,11 @@ type FileUploaderProps = {
   setUrlList: React.Dispatch<
     React.SetStateAction<{ url: string; size: number }[]>
   >;
-  urlList: { url: string; size: number }[];
 };
 
 const FileUploader: React.FC<FileUploaderProps> = ({
   fileValue,
   setUrlList,
-  urlList,
 }) => {
   const [selectedFiles, setSelectedFiles] = useState<
     { file: File | null; error: string; url: string | null; size: number }[]
