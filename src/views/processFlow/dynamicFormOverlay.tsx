@@ -629,9 +629,7 @@ export default function DynamicFormOverlay({
               style={inputStyle}
             />
 
-            <label style={labelStyle}>
-              Update tracking Status{initialData["tracking"]}
-            </label>
+            <label style={labelStyle}>Update tracking Status</label>
             <label style={checkboxLabelStyle}>
               <select
                 name="tracking"
